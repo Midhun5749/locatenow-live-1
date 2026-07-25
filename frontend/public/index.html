@@ -10,7 +10,16 @@
   <meta name="description" content="LocateNow provides professional GPS tracking and fleet management solutions — vehicle tracking, fuel monitoring, personal & asset tracking with real-time alerts, geo-fencing and 24/7 support. 10+ years of trusted service." />
   <meta name="keywords" content="GPS tracking, fleet management, vehicle tracking, fuel monitoring, asset tracking, geo-fencing, school bus tracking, LocateNow, Vellore" />
   <meta name="author" content="LocateNow" />
+
+  <!-- ============================================================
+       CANONICAL URL  (placeholder — replace with your live domain)
+       👉 Change https://locatenow.in/ to your actual deployed URL
+          (e.g. https://your-username.github.io/repo-name/)
+       ============================================================ -->
   <link rel="canonical" href="https://locatenow.in/" />
+
+  <!-- Web App Manifest (PWA) -->
+  <link rel="manifest" href="site.webmanifest" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -26,10 +35,26 @@
   <meta name="twitter:description" content="Professional GPS tracking solutions with real-time tracking, geo-fencing and 24/7 support." />
   <meta name="twitter:image" content="logo.png" />
 
-  <!-- Favicon -->
+  <!-- Favicon & App Icons (generated from the official LocateNow logo) -->
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="mask-icon" href="favicon.png" color="#17A8DF" />
+
+  <!-- ============================================================
+       GOOGLE ANALYTICS (GA4) — PLACEHOLDER
+       👉 Paste your GA4 snippet here later and replace G-XXXXXXXXXX
+          with your Measurement ID. Left commented so no tracking
+          runs until you enable it.
+       ------------------------------------------------------------
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+       ============================================================ -->
 
   <!-- Fonts: Space Grotesk (headings) + Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,13 +86,40 @@
     "priceRange": "$$"
   }
   </script>
+
+  <!-- Schema.org Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "LocateNow",
+    "url": "https://locatenow.in/",
+    "logo": "https://locatenow.in/logo.png",
+    "description": "LocateNow provides professional GPS tracking and fleet management solutions with over 10 years of trusted service.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+91-99940-06681",
+      "contactType": "customer service",
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Tamil", "Hindi"]
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "#43/27, 1st Cross Street, Gandhinagar West, Katpadi",
+      "addressLocality": "Vellore",
+      "postalCode": "632006",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
 </head>
 <body>
 
   <!-- ============ PRELOADER ============ -->
   <div class="preloader" id="preloader" data-testid="preloader">
     <div class="preloader__inner">
-      <img src="logo-t.png" alt="LocateNow" class="preloader__logo" />
+      <img src="logo-t.png" alt="LocateNow" class="preloader__logo" width="230" height="61" decoding="async" fetchpriority="high" />
       <div class="preloader__bar"><span id="preloaderFill"></span></div>
       <div class="preloader__pct"><span id="preloaderPct">0</span><i>%</i></div>
     </div>
@@ -80,7 +132,7 @@
   <header class="nav" id="nav" data-testid="navbar">
     <div class="container nav__inner">
       <a href="#hero" class="nav__brand" data-testid="nav-logo" aria-label="LocateNow home">
-        <img src="logo-t.png" alt="LocateNow" />
+        <img src="logo-t.png" alt="LocateNow" width="143" height="38" decoding="async" fetchpriority="high" />
       </a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <a href="#about" data-testid="nav-link-about">About</a>
@@ -370,9 +422,16 @@
       </div>
 
       <div class="contact__formwrap" data-reveal>
-        <!-- FORMSPREE: replace the endpoint below with your own Formspree form ID.
-             Get one free at https://formspree.io -> then set action & FORMSPREE_ENDPOINT in script.js -->
-        <form class="cform" id="contactForm" data-testid="contact-form"
+        <!-- ============================================================
+             CONTACT FORM — FORMSPREE (front-end only)
+             👉 STEP 1: Create a free form at https://formspree.io
+             👉 STEP 2: Replace "your-form-id" BELOW in the action="" URL
+                        with your real Formspree ID (e.g. myzabcde).
+             👉 STEP 3: Replace the SAME id in script.js -> FORMSPREE_ENDPOINT
+             Once both say your real ID, the form emails you automatically.
+             (Until then it runs in harmless DEMO MODE: shows success + resets.)
+             ============================================================ -->
+        <form class="cform" id="contactForm" data-testid="contact-form" aria-label="Contact LocateNow"
               action="https://formspree.io/f/your-form-id" method="POST" novalidate>
           <h3>Send us a message</h3>
           <div class="cform__row">
@@ -400,7 +459,7 @@
   <footer class="footer" data-testid="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <img src="logo-t.png" alt="LocateNow" />
+        <img src="logo-t.png" alt="LocateNow logo" width="200" height="53" loading="lazy" decoding="async" />
         <p>Professional GPS tracking & fleet management. Track smarter, manage better — trusted for over a decade.</p>
       </div>
       <div class="footer__col">

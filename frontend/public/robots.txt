@@ -1,0 +1,6 @@
+# robots.txt for LocateNow
+# 👉 Update the Sitemap URL below to your live domain when you deploy.
+User-agent: *
+Allow: /
+
+Sitemap: https://locatenow.in/sitemap.xml

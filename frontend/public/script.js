@@ -7,10 +7,16 @@
   "use strict";
 
   /* -----------------------------------------------------------------------
-     CONFIG
-     👉 FORMSPREE: replace 'your-form-id' with your real Formspree ID.
-        Get one free at https://formspree.io  (also update <form action> in index.html)
-  ----------------------------------------------------------------------- */
+     CONFIG — CONTACT FORM (Formspree)
+     =======================================================================
+     👉 TO ENABLE REAL EMAILS:
+        1. Create a free form at https://formspree.io
+        2. Replace  your-form-id  in the URL below with your real Formspree ID.
+        3. Replace the SAME id in index.html  ->  <form action="...">
+        The site works immediately after you change ONLY this endpoint.
+        (Until changed it stays in safe DEMO MODE: shows success + resets,
+         but does NOT send a real email.)
+     ----------------------------------------------------------------------- */
   const FORMSPREE_ENDPOINT = "https://formspree.io/f/your-form-id";
 
   const hasGSAP = typeof window.gsap !== "undefined";

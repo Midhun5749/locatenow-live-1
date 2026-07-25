@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0E2647" />
+  <title>404 — Off the map | LocateNow</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .nf{min-height:100vh;display:grid;place-items:center;position:relative;overflow:hidden;
+      background:radial-gradient(1000px 600px at 70% 20%,#123a63,#0E2647 45%,#0A1C36 100%);color:#fff;text-align:center;padding:40px 24px}
+    .nf__map{position:absolute;inset:0;opacity:.7}
+    .nf__map svg{width:100%;height:100%}
+    .nf__inner{position:relative;z-index:2;max-width:620px}
+    .nf__logo{width:190px;margin:0 auto 34px}
+    .nf__code{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.03em;
+      font-size:clamp(5rem,18vw,10rem);line-height:.9;background:linear-gradient(90deg,#17A8DF,#7ad2f5);
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+    .nf__code span{color:#FFDD00;-webkit-text-fill-color:#FFDD00}
+    .nf h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.4rem,3.4vw,2rem);margin:10px 0 14px}
+    .nf p{color:#c6d8ec;max-width:44ch;margin:0 auto 32px}
+  </style>
+</head>
+<body>
+  <section class="nf" data-testid="not-found">
+    <div class="nf__map" aria-hidden="true">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="g404" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" stroke="rgba(120,170,220,.10)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="600" fill="url(#g404)"/>
+        <path class="route-line" d="M80 480 C220 400 260 280 400 300 S640 200 720 120" fill="none" stroke="#17A8DF" stroke-width="3" stroke-linecap="round"/>
+        <g class="pin" style="--d:.2s" transform="translate(400 300)"><circle class="pin__pulse" r="10"/><circle class="pin__dot" r="6"/></g>
+        <g class="pin" style="--d:1s" transform="translate(720 120)"><circle class="pin__pulse" r="10"/><circle class="pin__dot pin__dot--y" r="6"/></g>
+      </svg>
+    </div>
+    <div class="nf__inner">
+      <img class="nf__logo" src="logo-t.png" alt="LocateNow" width="190" height="50" />
+      <div class="nf__code">4<span>0</span>4</div>
+      <h1>This route went off the map.</h1>
+      <p>The page you're looking for couldn't be located. Let's get you back on track.</p>
+      <a href="index.html" class="btn btn--solid btn--lg" data-testid="notfound-home">Back to Home</a>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "LocateNow — GPS Tracking & Fleet Management",
+  "short_name": "LocateNow",
+  "description": "Professional GPS tracking and fleet management solutions.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A1C36",
+  "theme_color": "#0E2647",
+  "icons": [
+    { "src": "favicon.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
