@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0E2647" />
+
+  <!-- Primary SEO -->
+  <title>LocateNow — GPS Tracking & Fleet Management Solutions</title>
+  <meta name="description" content="LocateNow provides professional GPS tracking and fleet management solutions — vehicle tracking, fuel monitoring, personal & asset tracking with real-time alerts, geo-fencing and 24/7 support. 10+ years of trusted service." />
+  <meta name="keywords" content="GPS tracking, fleet management, vehicle tracking, fuel monitoring, asset tracking, geo-fencing, school bus tracking, LocateNow, Vellore" />
+  <meta name="author" content="LocateNow" />
+  <link rel="canonical" href="https://locatenow.in/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LocateNow" />
+  <meta property="og:title" content="LocateNow — GPS Tracking & Fleet Management Solutions" />
+  <meta property="og:description" content="Track Smarter. Manage Better. Professional GPS tracking solutions for vehicles, fleets, fuel monitoring, personal tracking and asset management." />
+  <meta property="og:image" content="logo.png" />
+  <meta property="og:url" content="https://locatenow.in/" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LocateNow — GPS Tracking & Fleet Management" />
+  <meta name="twitter:description" content="Professional GPS tracking solutions with real-time tracking, geo-fencing and 24/7 support." />
+  <meta name="twitter:image" content="logo.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Fonts: Space Grotesk (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "LocateNow",
+    "description": "Professional GPS Tracking & Fleet Management Solutions.",
+    "image": "logo.png",
+    "telephone": "+91-99940-06681",
+    "email": "info@locatenow.in",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "#43/27, 1st Cross Street, Gandhinagar West, Katpadi",
+      "addressLocality": "Vellore",
+      "postalCode": "632006",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    },
+    "areaServed": "IN",
+    "openingHours": "Mo-Su 00:00-23:59",
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" data-testid="preloader">
+    <div class="preloader__inner">
+      <img src="logo-t.png" alt="LocateNow" class="preloader__logo" />
+      <div class="preloader__bar"><span id="preloaderFill"></span></div>
+      <div class="preloader__pct"><span id="preloaderPct">0</span><i>%</i></div>
+    </div>
+  </div>
+
+  <!-- mouse glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav" data-testid="navbar">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__brand" data-testid="nav-logo" aria-label="LocateNow home">
+        <img src="logo-t.png" alt="LocateNow" />
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#about" data-testid="nav-link-about">About</a>
+        <a href="#solutions" data-testid="nav-link-solutions">Solutions</a>
+        <a href="#features" data-testid="nav-link-features">Features</a>
+        <a href="#industries" data-testid="nav-link-industries">Industries</a>
+        <a href="#dashboard" data-testid="nav-link-dashboard">Dashboard</a>
+        <a href="#faq" data-testid="nav-link-faq">FAQ</a>
+        <a href="#contact" data-testid="nav-link-contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <a href="tel:+919994006681" class="btn btn--ghost btn--sm" data-testid="nav-call-btn">
+          <i data-lucide="phone-call"></i><span>Call</span>
+        </a>
+        <a href="#contact" class="btn btn--solid btn--sm" data-testid="nav-quote-btn">Get Quote</a>
+        <button class="nav__toggle" id="navToggle" aria-label="Open menu" data-testid="nav-toggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile fullscreen menu -->
+  <div class="mobile-menu" id="mobileMenu" data-testid="mobile-menu">
+    <nav>
+      <a href="#about" data-testid="m-about">About</a>
+      <a href="#solutions" data-testid="m-solutions">Solutions</a>
+      <a href="#features" data-testid="m-features">Features</a>
+      <a href="#industries" data-testid="m-industries">Industries</a>
+      <a href="#dashboard" data-testid="m-dashboard">Dashboard</a>
+      <a href="#faq" data-testid="m-faq">FAQ</a>
+      <a href="#contact" data-testid="m-contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn--solid" data-testid="m-quote">Get a Quote</a>
+  </div>
+
+  <main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero" data-testid="hero-section">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <!-- animated GPS map layer -->
+    <div class="hero__map" aria-hidden="true">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" stroke="rgba(120,170,220,.10)" stroke-width="1"/>
+          </pattern>
+          <linearGradient id="route" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#17A8DF"/><stop offset="1" stop-color="#7ad2f5"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="600" fill="url(#grid)"/>
+        <!-- soft landmasses -->
+        <path class="landmass" d="M-40 120 C120 60 260 160 380 120 C520 70 640 150 860 110 L860 -40 L-40 -40 Z" fill="rgba(23,168,223,.05)"/>
+        <path class="landmass" d="M-40 470 C160 420 300 520 460 470 C600 430 720 500 860 460 L860 640 L-40 640 Z" fill="rgba(23,168,223,.06)"/>
+        <!-- routes -->
+        <path class="route-line" d="M90 500 C220 420 260 300 400 300 S620 220 720 120" fill="none" stroke="url(#route)" stroke-width="3" stroke-linecap="round"/>
+        <path class="route-line route-line--2" d="M120 120 C260 180 300 320 460 340 S640 420 700 470" fill="none" stroke="rgba(23,168,223,.55)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <!-- radar -->
+        <g class="radar" transform="translate(400 300)">
+          <circle r="60" class="radar__ring"/><circle r="120" class="radar__ring"/><circle r="180" class="radar__ring"/>
+        </g>
+        <!-- pins -->
+        <g class="pin" style="--d:.2s" transform="translate(400 300)"><circle class="pin__pulse" r="10"/><circle class="pin__dot" r="6"/></g>
+        <g class="pin" style="--d:.9s" transform="translate(720 120)"><circle class="pin__pulse" r="10"/><circle class="pin__dot pin__dot--y" r="6"/></g>
+        <g class="pin" style="--d:1.4s" transform="translate(90 500)"><circle class="pin__pulse" r="10"/><circle class="pin__dot" r="6"/></g>
+        <g class="pin" style="--d:2s" transform="translate(700 470)"><circle class="pin__pulse" r="10"/><circle class="pin__dot" r="6"/></g>
+      </svg>
+    </div>
+
+    <div class="container hero__content">
+      <div class="hero__badge reveal-fade" data-testid="hero-badge"><span class="dot"></span> Live GPS Tracking Platform · Since 2014</div>
+      <h1 class="hero__title" data-testid="hero-title">
+        <span class="line"><span>Track Smarter.</span></span>
+        <span class="line"><span class="accent">Manage Better.</span></span>
+      </h1>
+      <p class="hero__sub reveal-fade" data-testid="hero-subtitle">
+        Professional GPS tracking solutions for vehicles, fleets, fuel monitoring,
+        personal tracking and asset management — built for reliability and precision.
+      </p>
+      <div class="hero__cta reveal-fade">
+        <a href="#contact" class="btn btn--solid btn--lg" data-testid="hero-quote-btn">Get Quote <i data-lucide="arrow-up-right"></i></a>
+        <a href="tel:+919994006681" class="btn btn--outline btn--lg" data-testid="hero-call-btn"><i data-lucide="phone"></i> Call Now</a>
+      </div>
+      <div class="hero__stats" data-testid="hero-stats">
+        <div class="stat"><span class="stat__num" data-count="10" data-suffix="+">0</span><span class="stat__label">Years Experience</span></div>
+        <div class="stat"><span class="stat__num" data-count="15000" data-suffix="+">0</span><span class="stat__label">Devices Installed</span></div>
+        <div class="stat"><span class="stat__num" data-count="99" data-suffix="%">0</span><span class="stat__label">Tracking Uptime</span></div>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" data-testid="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Real-Time Tracking</span><i>•</i><span>Geo-Fencing</span><i>•</i><span>Fuel Monitoring</span><i>•</i><span>Fleet Management</span><i>•</i><span>Route History</span><i>•</i><span>Speed Alerts</span><i>•</i>
+      <span>Real-Time Tracking</span><i>•</i><span>Geo-Fencing</span><i>•</i><span>Fuel Monitoring</span><i>•</i><span>Fleet Management</span><i>•</i><span>Route History</span><i>•</i><span>Speed Alerts</span><i>•</i>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about section" id="about" data-testid="about-section">
+    <div class="container about__grid">
+      <div class="about__left">
+        <p class="eyebrow" data-reveal>About LocateNow</p>
+        <h2 class="h2" data-reveal>A decade of keeping India<br/>moving, tracked & secure.</h2>
+        <p class="lead" data-reveal>
+          For over ten years, LocateNow has delivered dependable GPS tracking and fleet
+          management technology to transporters, schools, logistics operators and
+          individual owners. We combine reliable hardware, accurate positioning and a
+          clean monitoring experience — so you always know where things stand.
+        </p>
+        <div class="chapters">
+          <article class="chapter" data-reveal data-testid="chapter-mission">
+            <span class="chapter__no">01</span>
+            <div><h3>Our Mission</h3><p>To make asset visibility effortless — giving every customer real-time control over their vehicles and equipment with tools that just work.</p></div>
+          </article>
+          <article class="chapter" data-reveal data-testid="chapter-vision">
+            <span class="chapter__no">02</span>
+            <div><h3>Our Vision</h3><p>To be the most trusted GPS tracking partner in the region, known for accuracy, honest pricing and service that never sleeps.</p></div>
+          </article>
+          <article class="chapter" data-reveal data-testid="chapter-trust">
+            <span class="chapter__no">03</span>
+            <div><h3>Why Trust Us</h3><p>Professionally installed devices, precise tracking and a hands-on team backing every deployment with 24/7 support.</p></div>
+          </article>
+        </div>
+      </div>
+      <aside class="about__card" data-reveal data-testid="about-card">
+        <div class="about__cardglow"></div>
+        <div class="about__stat"><span class="stat__num" data-count="10" data-suffix="+">0</span><p>Years in GPS tracking</p></div>
+        <div class="about__mini">
+          <div><span class="stat__num" data-count="8" data-suffix="">0</span><p>Tracking solutions</p></div>
+          <div><span class="stat__num" data-count="24" data-suffix="/7">0</span><p>Live support</p></div>
+        </div>
+        <ul class="about__ticks">
+          <li><i data-lucide="check"></i> Professional installation</li>
+          <li><i data-lucide="check"></i> Reliable GPS devices</li>
+          <li><i data-lucide="check"></i> Accurate, real-time data</li>
+          <li><i data-lucide="check"></i> Affordable pricing</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ SOLUTIONS ============ -->
+  <section class="solutions section" id="solutions" data-testid="solutions-section">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>GPS Tracking Solutions</p>
+        <h2 class="h2" data-reveal>One platform, every tracking need.</h2>
+      </div>
+      <div class="cards" id="solutionCards"></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features section" id="features" data-testid="features-section">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <p class="eyebrow" data-reveal>Platform Features</p>
+        <h2 class="h2" data-reveal>Everything you need to stay in control.</h2>
+      </div>
+      <div class="feat-grid" id="featureGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE ============ -->
+  <section class="why section" id="why" data-testid="why-section">
+    <div class="container why__grid">
+      <div class="why__intro">
+        <p class="eyebrow" data-reveal>Why Choose LocateNow</p>
+        <h2 class="h2" data-reveal>Built on reliability,<br/>backed by real people.</h2>
+        <p class="lead" data-reveal>We don't just sell devices — we deliver a service you can depend on, from the first installation to every renewal.</p>
+        <a href="#contact" class="btn btn--solid" data-reveal data-testid="why-cta">Talk to our team <i data-lucide="arrow-right"></i></a>
+      </div>
+      <ul class="why__list" id="whyList"></ul>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRIES ============ -->
+  <section class="industries section" id="industries" data-testid="industries-section">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <p class="eyebrow" data-reveal>Industries We Serve</p>
+        <h2 class="h2" data-reveal>Trusted across every road we travel.</h2>
+      </div>
+      <div class="ind-grid" id="industryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD PREVIEW ============ -->
+  <section class="dash section" id="dashboard" data-testid="dashboard-section">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <p class="eyebrow" data-reveal>Dashboard Preview</p>
+        <h2 class="h2" data-reveal>Your entire fleet, on one screen.</h2>
+      </div>
+      <div class="dash__wrap" data-reveal data-testid="dashboard-mockup">
+        <div class="dash__bar"><span></span><span></span><span></span><em>LocateNow Live Dashboard</em></div>
+        <div class="dash__body">
+          <!-- map -->
+          <div class="dash__map">
+            <svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice">
+              <rect width="500" height="360" fill="url(#grid)"/>
+              <path d="M40 300 C150 240 180 140 300 150 S440 90 470 60" fill="none" stroke="#17A8DF" stroke-width="3" class="route-line"/>
+              <g class="pin" style="--d:.2s" transform="translate(300 150)"><circle class="pin__pulse" r="9"/><circle class="pin__dot" r="5"/></g>
+              <g class="pin" style="--d:.8s" transform="translate(470 60)"><circle class="pin__pulse" r="9"/><circle class="pin__dot pin__dot--y" r="5"/></g>
+              <g class="pin" style="--d:1.3s" transform="translate(40 300)"><circle class="pin__pulse" r="9"/><circle class="pin__dot" r="5"/></g>
+            </svg>
+            <div class="dash__chip"><i data-lucide="navigation-2"></i> TN-23-AB-4471 · Moving</div>
+          </div>
+          <!-- side panels -->
+          <div class="dash__side">
+            <div class="dpanel">
+              <p class="dpanel__t">Live Speed</p>
+              <div class="gauge"><svg viewBox="0 0 120 70"><path d="M10 65 A50 50 0 0 1 110 65" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round"/><path class="gauge__arc" d="M10 65 A50 50 0 0 1 110 65" fill="none" stroke="#FFDD00" stroke-width="10" stroke-linecap="round"/></svg><b>62<i>km/h</i></b></div>
+            </div>
+            <div class="dpanel">
+              <p class="dpanel__t">Vehicle Status</p>
+              <ul class="statuslist">
+                <li><span class="s-on"></span> TN-23-AB-4471 <em>Moving</em></li>
+                <li><span class="s-idle"></span> TN-23-C9-1180 <em>Idle</em></li>
+                <li><span class="s-off"></span> TN-01-XZ-6620 <em>Parked</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="dash__foot">
+          <div class="dpanel dpanel--wide">
+            <p class="dpanel__t">Trip History · Today</p>
+            <div class="bars" id="dashBars"></div>
+          </div>
+          <div class="dpanel">
+            <p class="dpanel__t">Notifications</p>
+            <ul class="notif">
+              <li><i data-lucide="gauge"></i> Over-speed alert · 82 km/h</li>
+              <li><i data-lucide="map-pin"></i> Entered geo-fence · Depot</li>
+              <li><i data-lucide="fuel"></i> Fuel refilled · +32 L</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="tst section" id="testimonials" data-testid="testimonials-section">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <p class="eyebrow" data-reveal>What Customers Say</p>
+        <h2 class="h2" data-reveal>Trusted by businesses that can't afford blind spots.</h2>
+      </div>
+      <div class="tst__viewport"><div class="tst__track" id="tstTrack"></div></div>
+      <div class="tst__dots" id="tstDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq section" id="faq" data-testid="faq-section">
+    <div class="container faq__grid">
+      <div class="faq__head">
+        <p class="eyebrow" data-reveal>FAQ</p>
+        <h2 class="h2" data-reveal>Questions,<br/>answered.</h2>
+        <p class="lead" data-reveal>Can't find what you're looking for? Our team is a call away.</p>
+      </div>
+      <div class="faq__list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact section" id="contact" data-testid="contact-section">
+    <div class="container contact__grid">
+      <div class="contact__info">
+        <p class="eyebrow" data-reveal>Get in touch</p>
+        <h2 class="h2" data-reveal>Request a quote or a<br/>free consultation.</h2>
+        <ul class="contact__list">
+          <li data-reveal><i data-lucide="phone"></i><div><span>Call us</span><a href="tel:+919994006681">+91 99940 06681</a><a href="tel:+919994686680">+91 99946 86680</a></div></li>
+          <li data-reveal><i data-lucide="mail"></i><div><span>Email</span><a href="mailto:info@locatenow.in">info@locatenow.in</a></div></li>
+          <li data-reveal><i data-lucide="map-pin"></i><div><span>Visit</span><p>#43/27, 1st Cross Street, Gandhinagar West,<br/>Katpadi, Vellore – 632006</p></div></li>
+        </ul>
+        <div class="contact__map" data-reveal>
+          <iframe title="LocateNow location map" data-testid="contact-map"
+            src="https://www.google.com/maps?q=Gandhinagar%20West%20Katpadi%20Vellore%20632006&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <div class="contact__formwrap" data-reveal>
+        <!-- FORMSPREE: replace the endpoint below with your own Formspree form ID.
+             Get one free at https://formspree.io -> then set action & FORMSPREE_ENDPOINT in script.js -->
+        <form class="cform" id="contactForm" data-testid="contact-form"
+              action="https://formspree.io/f/your-form-id" method="POST" novalidate>
+          <h3>Send us a message</h3>
+          <div class="cform__row">
+            <label>Full name<input type="text" name="name" required placeholder="Your name" data-testid="form-name" /></label>
+            <label>Phone<input type="tel" name="phone" required placeholder="Mobile number" data-testid="form-phone" /></label>
+          </div>
+          <label>Email<input type="email" name="email" required placeholder="you@email.com" data-testid="form-email" /></label>
+          <label>Service interested in
+            <select name="service" data-testid="form-service">
+              <option>Vehicle Tracking</option><option>Fleet Management</option><option>Fuel Tracking</option>
+              <option>Personal Tracking</option><option>Asset Tracking</option><option>School Bus Tracking</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="4" placeholder="Tell us what you need..." data-testid="form-message"></textarea></label>
+          <button type="submit" class="btn btn--solid btn--lg" data-testid="form-submit">Send message <i data-lucide="send"></i></button>
+          <p class="cform__note" id="formNote" data-testid="form-note"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" data-testid="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="logo-t.png" alt="LocateNow" />
+        <p>Professional GPS tracking & fleet management. Track smarter, manage better — trusted for over a decade.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <a href="#about">About</a><a href="#features">Features</a><a href="#why">Why Us</a><a href="#dashboard">Dashboard</a><a href="#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h4>Services</h4>
+        <a href="#solutions">Vehicle Tracking</a><a href="#solutions">Fleet Management</a><a href="#solutions">Fuel Tracking</a><a href="#solutions">Personal Tracking</a><a href="#solutions">Asset Tracking</a>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <a href="tel:+919994006681">+91 99940 06681</a>
+        <a href="tel:+919994686680">+91 99946 86680</a>
+        <a href="mailto:info@locatenow.in">info@locatenow.in</a>
+        <p class="footer__addr">#43/27, 1st Cross Street, Gandhinagar West, Katpadi, Vellore – 632006</p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> LocateNow. All rights reserved.</p>
+      <p>Track Smarter. Manage Better.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="https://wa.me/919994006681?text=Hi%20LocateNow%2C%20I%27d%20like%20a%20GPS%20tracking%20quote."
+     target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-testid="whatsapp-float">
+    <i data-lucide="message-circle"></i>
+  </a>
+
+  <!-- Libraries: GSAP + ScrollTrigger + Lenis + Lucide (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
