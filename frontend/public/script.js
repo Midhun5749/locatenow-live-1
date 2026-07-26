@@ -79,6 +79,9 @@
   const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
   const mount = (id, nodes) => { const c = document.getElementById(id); if (c) nodes.forEach(n => c.appendChild(n)); };
 
+  // Premium gold gradient star (fill comes from #goldGrad defined in index.html)
+  const GOLD_STAR = '<svg class="gstar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.3l2.83 5.73 6.32.92-4.57 4.46 1.08 6.29L12 17.9l-5.66 2.98 1.08-6.29L2.85 8.95l6.32-.92z"/></svg>';
+
   mount("solutionCards", solutions.map(([ico, t, d], i) => el(
     `<article class="card" data-reveal data-testid="solution-card-${i}">
        <div class="card__ico"><i data-lucide="${ico}"></i></div>
@@ -103,10 +106,21 @@
 
   mount("tstTrack", testimonials.map(([quote, name, role, initials], i) => el(
     `<div class="tcard" data-testid="testimonial-${i}">
-       <div class="tcard__stars">${'<i data-lucide="star"></i>'.repeat(5)}</div>
+       <div class="tcard__stars">${GOLD_STAR.repeat(5)}</div>
        <p>“${quote}”</p>
-       <div class="tcard__who"><div class="tcard__ava">${initials}</div><div><b>${name}</b><span>${role}</span></div></div>
+       <div class="tcard__who">
+         <div class="tcard__ava">${initials}</div>
+         <div><b>${name}</b><span>${role}</span>
+           <span class="tcard__verified"><i data-lucide="badge-check"></i> Verified Customer</span>
+         </div>
+       </div>
      </div>`)));
+
+  // premium trust rating badge above testimonials
+  const ratingBadge = document.getElementById("ratingBadge");
+  if (ratingBadge) ratingBadge.innerHTML =
+    `<span class="rating-badge__stars">${GOLD_STAR.repeat(5)}</span>` +
+    `<span class="rating-badge__text"><b>5.0</b> Rated by Our Customers</span>`;
 
   // dashboard trip bars
   const barVals = [40, 68, 52, 84, 60, 96, 72, 48, 88, 64];
@@ -305,6 +319,112 @@
       if (pv !== perView) { perView = pv; pages = Math.max(1, total - perView + 1); idx = Math.min(idx, pages - 1); buildDots(); go(); reset(); }
     });
   }
+
+  /* ---------------------- LIVE DASHBOARD: GPS NAVIGATION MARKER ----------------------
+     Real navigation marker: position + rotation are derived dynamically from the SVG
+     path geometry using getPointAtLength(). The arrow stays tangent to the curve and
+     its tip points in the direction of travel (rotation smoothly interpolated). */
+  function initDashVehicle() {
+    const path = document.getElementById("dashRoute");
+    const veh = document.getElementById("dashVeh");
+    if (!path || !veh || typeof path.getPointAtLength !== "function") return;
+
+    const len = path.getTotalLength();
+    if (!len) return;
+
+    // sample position + tangent angle (deg) at a given distance, for a travel direction
+    const sample = (dist, dir) => {
+      dist = Math.max(0, Math.min(len, dist));
+      const p = path.getPointAtLength(dist);
+      const ahead = path.getPointAtLength(Math.max(0, Math.min(len, dist + dir * 2)));
+      const dx = ahead.x - p.x, dy = ahead.y - p.y;               // path tangent (dx, dy)
+      const angle = Math.atan2(dy, dx) * 180 / Math.PI;           // angle = atan2(dy, dx)
+      return { x: p.x, y: p.y, angle };
+    };
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      const s = sample(len * 0.5, 1);
+      veh.setAttribute("transform", `translate(${s.x} ${s.y}) rotate(${s.angle})`);
+      return;
+    }
+
+    let dist = 0, dir = 1, shown = null, last = performance.now();
+    const speed = len / 8; // traverse full route in ~8s (units/second)
+
+    const frame = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05); last = now;
+      dist += dir * speed * dt;
+      if (dist >= len) { dist = len; dir = -1; }        // ping-pong along the road
+      else if (dist <= 0) { dist = 0; dir = 1; }
+
+      const s = sample(dist, dir);
+      // smooth rotation interpolation with shortest-path wrap handling (no sudden jumps)
+      if (shown === null) shown = s.angle;
+      let diff = ((s.angle - shown + 540) % 360) - 180;
+      shown += diff * Math.min(1, dt * 12);
+
+      veh.setAttribute("transform", `translate(${s.x} ${s.y}) rotate(${shown})`);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+  initDashVehicle();
+
+  /* ---------------------- BUSINESS HOURS (live, based on visitor local time) ----------
+     Mon–Sat 10:00 AM – 8:00 PM, Sunday closed. Status is computed, never hardcoded. */
+  function initBusinessHours() {
+    const dot = document.getElementById("bhDot");
+    const statusEl = document.getElementById("bhStatus");
+    const subEl = document.getElementById("bhSub");
+    const clockEl = document.getElementById("bhClock");
+    const dayEl = document.getElementById("bhDay");
+    const rows = document.querySelectorAll("[data-bh-day]");
+    if (!statusEl) return;
+
+    const OPEN = 10, CLOSE = 20; // 10:00 – 20:00
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const pad = (n) => (n < 10 ? "0" + n : "" + n);
+    const fmt = (d) => {
+      let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; let hh = h % 12; if (hh === 0) hh = 12;
+      return hh + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + " " + ap;
+    };
+
+    const update = () => {
+      const now = new Date();
+      const day = now.getDay();                       // 0 = Sun … 6 = Sat
+      const h = now.getHours() + now.getMinutes() / 60;
+      if (clockEl) clockEl.textContent = fmt(now);
+      if (dayEl) dayEl.textContent = days[day];
+
+      rows.forEach((r) => {
+        const set = r.getAttribute("data-bh-day");
+        const active = set === "1-6" ? (day >= 1 && day <= 6) : (String(day) === set);
+        r.classList.toggle("is-today", active);
+      });
+
+      const isSunday = day === 0;
+      const isOpen = !isSunday && h >= OPEN && h < CLOSE;
+
+      if (isOpen) {
+        dot.className = "bh__dot bh__dot--open";
+        statusEl.textContent = "OPEN NOW";
+        statusEl.className = "bh__status bh__status--open";
+        subEl.textContent = "Closes at 8:00 PM";
+      } else {
+        dot.className = "bh__dot bh__dot--closed";
+        statusEl.textContent = "CLOSED";
+        statusEl.className = "bh__status bh__status--closed";
+        if (isSunday) subEl.textContent = "Opens Monday at 10:00 AM";
+        else if (h < OPEN) subEl.textContent = "Opens today at 10:00 AM";
+        else subEl.textContent = (day === 6) ? "Opens Monday at 10:00 AM" : "Opens tomorrow at 10:00 AM";
+      }
+    };
+    update();
+    setInterval(update, 1000);
+  }
+  initBusinessHours();
+
 
   /* ---------------------- CONTACT FORM (Formspree) ---------------------- */
   const form = document.getElementById("contactForm");

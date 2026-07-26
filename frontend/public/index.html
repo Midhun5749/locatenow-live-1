@@ -125,6 +125,15 @@
     </div>
   </div>
 
+  <!-- reusable gold gradient for premium rating stars -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFD54A"/><stop offset="1" stop-color="#F4B400"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
   <!-- mouse glow -->
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
@@ -338,16 +347,17 @@
           <div class="dash__map">
             <svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice">
               <rect width="500" height="360" fill="url(#grid)"/>
-              <path d="M40 300 C150 240 180 140 300 150 S440 90 470 60" fill="none" stroke="#17A8DF" stroke-width="3" class="route-line"/>
+              <path id="dashRoute" d="M40 300 C150 240 180 140 300 150 S440 90 470 60" fill="none" stroke="#17A8DF" stroke-width="3" class="route-line"/>
               <!-- start point -->
               <g class="pin" style="--d:1.3s" transform="translate(40 300)"><circle class="pin__pulse" r="9"/><circle class="pin__dot" r="5"/></g>
               <!-- destination flag -->
               <g class="pin" style="--d:.8s" transform="translate(470 60)"><circle class="pin__pulse" r="9"/><circle class="pin__dot pin__dot--y" r="5"/></g>
-              <!-- moving vehicle: directional GPS pointer, oriented along the route -->
-              <g class="veh" transform="translate(300 150)">
+              <!-- moving vehicle: real GPS pointer, position + rotation driven by path tangent in script.js -->
+              <g id="dashVeh" class="veh" transform="translate(40 300)">
                 <circle class="pin__pulse" r="20"/>
                 <circle class="veh__halo" r="13"/>
-                <g transform="rotate(60)"><path class="veh__arrow" d="M0 -11 L8 10 L0 5.5 L-8 10 Z"/></g>
+                <!-- arrow points EAST (+x) by default so rotate(atan2(dy,dx)) aligns with travel direction -->
+                <path class="veh__arrow" d="M12 0 L-9 -8 L-4 0 L-9 8 Z"/>
               </g>
             </svg>
             <div class="dash__chip"><span class="live-dot"></span> TN-23-AB-4471 · Moving</div>
@@ -392,6 +402,7 @@
       <div class="sec-head sec-head--center">
         <p class="eyebrow" data-reveal>What Customers Say</p>
         <h2 class="h2" data-reveal>Trusted by businesses that can't afford blind spots.</h2>
+        <div class="rating-badge" id="ratingBadge" data-reveal data-testid="rating-badge"></div>
       </div>
       <div class="tst__viewport"><div class="tst__track" id="tstTrack"></div></div>
       <div class="tst__dots" id="tstDots"></div>
@@ -421,10 +432,42 @@
           <li data-reveal><i data-lucide="mail"></i><div><span>Email</span><a href="mailto:info@locatenow.in">info@locatenow.in</a></div></li>
           <li data-reveal><i data-lucide="map-pin"></i><div><span>Visit</span><p>#43/27, 1st Cross Street, Gandhinagar West,<br/>Katpadi, Vellore – 632006</p></div></li>
         </ul>
-        <div class="contact__map" data-reveal>
-          <iframe title="LocateNow location map" data-testid="contact-map"
-            src="https://www.google.com/maps?q=Gandhinagar%20West%20Katpadi%20Vellore%20632006&output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="mapcard" data-reveal data-testid="contact-map-card">
+          <div class="mapcard__badge"><i data-lucide="map-pin"></i> LocateNow GPS – Head Office</div>
+          <span class="mapcard__pin" aria-hidden="true"></span>
+          <iframe title="LocateNow GPS Head Office location" data-testid="contact-map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d578.0065094465606!2d79.13239343381422!3d12.949517412191051!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bad478689bea027%3A0xacc56cb078465e06!2sLocatenow%20GPS!5e0!3m2!1sen!2sin!4v1785087349605!5m2!1sen!2sin"
+            width="100%" height="100%" style="border:0" allowfullscreen loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="map-actions" data-reveal>
+          <a class="btn btn--solid btn--sm" data-testid="open-maps-btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=12.949517412191051%2C79.13239343381422">
+             <i data-lucide="map"></i> Open in Maps</a>
+          <a class="btn btn--line btn--sm" data-testid="get-directions-btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination=12.949517412191051%2C79.13239343381422">
+             <i data-lucide="navigation"></i> Get Directions</a>
+        </div>
+
+        <!-- Business Hours (live status computed from visitor's local time in script.js) -->
+        <div class="bhcard" data-reveal data-testid="business-hours">
+          <div class="bhcard__glow" aria-hidden="true"></div>
+          <div class="bhcard__head">
+            <div class="bhcard__title"><i data-lucide="clock" class="bhcard__clockico"></i> Business Hours</div>
+            <div class="bhcard__now">
+              <span class="bh__dot" id="bhDot" data-testid="bh-dot"></span>
+              <span class="bh__status" id="bhStatus" data-testid="bh-status">—</span>
+            </div>
+          </div>
+          <div class="bhcard__live">
+            <div><span class="bh__k">Current Time</span><b id="bhClock" data-testid="bh-clock">--:--</b></div>
+            <div><span class="bh__k">Today</span><b id="bhDay" data-testid="bh-day">—</b></div>
+          </div>
+          <p class="bh__sub" id="bhSub" data-testid="bh-sub"></p>
+          <ul class="bhcard__rows">
+            <li data-bh-day="1-6"><span>Monday – Saturday</span><em>10:00 AM – 8:00 PM</em></li>
+            <li data-bh-day="0"><span>Sunday</span><em>Closed</em></li>
+          </ul>
         </div>
       </div>
 

@@ -343,6 +343,69 @@ svg{display:block}
 .cform__note{margin-top:14px;font-size:.9rem;font-weight:600;min-height:20px;text-align:center}
 .cform__note.ok{color:#1a9e4b}.cform__note.err{color:#d63b3b}
 
+/* ===================== PREMIUM RATING STARS ===================== */
+.gstar{width:20px;height:20px;display:inline-block}
+.gstar path{fill:url(#goldGrad)}
+.tcard__stars{position:relative;display:inline-flex;gap:4px;margin-bottom:16px;
+  filter:drop-shadow(0 2px 5px rgba(244,180,0,.42));transition:transform .4s var(--ease),filter .4s}
+.tcard:hover .tcard__stars{transform:scale(1.06);filter:drop-shadow(0 4px 10px rgba(244,180,0,.62))}
+.tcard__stars::after{content:"";position:absolute;inset:-2px;border-radius:6px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%);
+  background-size:220% 100%;background-position:180% 0;mix-blend-mode:overlay;animation:starShimmer 7s ease-in-out infinite}
+@keyframes starShimmer{0%,72%{background-position:180% 0}88%,100%{background-position:-80% 0}}
+.tcard__verified{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;color:#1a9e4b;font-weight:600;margin-top:5px}
+.tcard__verified i{width:15px;height:15px}
+.rating-badge{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:11px 20px;border-radius:100px;
+  background:#fff;border:1px solid rgba(244,180,0,.4);box-shadow:0 14px 34px -16px rgba(244,180,0,.55)}
+.rating-badge__stars{position:relative;display:inline-flex;gap:3px;filter:drop-shadow(0 1px 3px rgba(244,180,0,.45))}
+.rating-badge .gstar{width:18px;height:18px}
+.rating-badge__text{font-family:var(--font-head);font-size:.92rem;color:var(--ink);letter-spacing:-.01em}
+.rating-badge__text b{color:#F4B400;font-weight:700}
+
+/* ===================== CONTACT MAP CARD ===================== */
+.btn--line{background:#fff;border-color:var(--blue);color:var(--blue)}
+.btn--line:hover{background:var(--blue);color:#fff;transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(23,168,223,.7)}
+.mapcard{position:relative;margin-top:32px;height:270px;border-radius:18px;overflow:hidden;
+  border:1px solid #dbe6f2;box-shadow:var(--shadow);transition:transform .45s var(--ease),box-shadow .45s}
+.mapcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.mapcard iframe{width:100%;height:100%;border:0;display:block}
+.mapcard__badge{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;
+  background:rgba(10,28,54,.9);backdrop-filter:blur(10px);color:#fff;font-family:var(--font-head);font-weight:500;
+  font-size:.8rem;padding:8px 14px;border-radius:100px;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}
+.mapcard__badge i{width:15px;height:15px;color:var(--yellow)}
+.mapcard__pin{position:absolute;top:50%;left:50%;width:14px;height:14px;transform:translate(-50%,-50%);z-index:2;
+  border-radius:50%;background:var(--blue);border:2px solid #fff;pointer-events:none;animation:mapPin 2s infinite}
+@keyframes mapPin{0%{box-shadow:0 0 0 0 rgba(23,168,223,.55)}70%{box-shadow:0 0 0 20px rgba(23,168,223,0)}100%{box-shadow:0 0 0 0 rgba(23,168,223,0)}}
+.map-actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+
+/* ===================== BUSINESS HOURS CARD ===================== */
+.bhcard{position:relative;overflow:hidden;margin-top:26px;border-radius:18px;padding:26px;color:#fff;
+  background:linear-gradient(160deg,#123a63,#0E2647);border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)}
+.bhcard__glow{position:absolute;top:-40%;right:-25%;width:280px;height:280px;
+  background:radial-gradient(circle,rgba(23,168,223,.35),transparent 60%);filter:blur(8px);pointer-events:none}
+.bhcard__head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.bhcard__title{font-family:var(--font-head);font-weight:600;font-size:1.06rem;display:flex;align-items:center;gap:10px}
+.bhcard__clockico{width:20px;height:20px;color:var(--yellow);animation:bhpulse 2.4s ease-in-out infinite}
+@keyframes bhpulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.14);opacity:1}}
+.bhcard__now{display:flex;align-items:center;gap:8px}
+.bh__dot{width:10px;height:10px;border-radius:50%;background:#6c7a90;flex-shrink:0}
+.bh__dot--open{background:#28c840;animation:ping 1.8s infinite}
+.bh__dot--closed{background:#ff5a5a;animation:ping 2.4s infinite}
+.bh__status{font-family:var(--font-head);font-weight:600;font-size:.9rem;letter-spacing:.04em;transition:color .5s}
+.bh__status--open{color:#4ade80}
+.bh__status--closed{color:#ff7a7a}
+.bhcard__live{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);border-radius:12px;margin-bottom:14px}
+.bhcard__live .bh__k{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#8fabc9;margin-bottom:5px}
+.bhcard__live b{font-family:var(--font-head);font-size:1.2rem;font-weight:600}
+.bh__sub{position:relative;font-size:.86rem;color:#c6d8ec;margin-bottom:16px;transition:opacity .5s,color .5s;min-height:18px}
+.bhcard__rows{position:relative;display:flex;flex-direction:column;gap:6px}
+.bhcard__rows li{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-radius:10px;
+  font-size:.9rem;color:#dbe9f7;border:1px solid transparent;transition:background-color .4s,border-color .4s}
+.bhcard__rows li em{font-style:normal;color:#a9c2df}
+.bhcard__rows li.is-today{background:rgba(23,168,223,.15);border-color:rgba(23,168,223,.35)}
+.bhcard__rows li.is-today em{color:#fff}
+
 /* ===================== FOOTER ===================== */
 .footer{background:var(--navy-900);color:#c6d8ec;padding:70px 0 34px}
 .footer__grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px}
