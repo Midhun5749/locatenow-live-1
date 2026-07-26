@@ -260,6 +260,10 @@ svg{display:block}
 .dash__chip{position:absolute;left:16px;bottom:16px;background:rgba(10,28,54,.85);backdrop-filter:blur(8px);
   border:1px solid rgba(23,168,223,.4);border-radius:100px;padding:8px 14px;font-size:.8rem;color:#dbe9f7;display:flex;align-items:center;gap:8px}
 .dash__chip i{width:15px;height:15px;color:var(--blue)}
+.dash__chip .live-dot{width:9px;height:9px;border-radius:50%;background:#28c840;box-shadow:0 0 0 0 rgba(40,200,64,.55);animation:ping 1.8s infinite}
+/* moving-vehicle GPS pointer */
+.veh__halo{fill:#fff;filter:drop-shadow(0 3px 7px rgba(0,0,0,.45))}
+.veh__arrow{fill:var(--blue)}
 .dash__side{display:flex;flex-direction:column;gap:16px}
 .dpanel{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:18px}
 .dpanel__t{font-family:var(--font-head);font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:#8fabc9;margin-bottom:14px}

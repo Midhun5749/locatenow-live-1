@@ -339,11 +339,18 @@
             <svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice">
               <rect width="500" height="360" fill="url(#grid)"/>
               <path d="M40 300 C150 240 180 140 300 150 S440 90 470 60" fill="none" stroke="#17A8DF" stroke-width="3" class="route-line"/>
-              <g class="pin" style="--d:.2s" transform="translate(300 150)"><circle class="pin__pulse" r="9"/><circle class="pin__dot" r="5"/></g>
-              <g class="pin" style="--d:.8s" transform="translate(470 60)"><circle class="pin__pulse" r="9"/><circle class="pin__dot pin__dot--y" r="5"/></g>
+              <!-- start point -->
               <g class="pin" style="--d:1.3s" transform="translate(40 300)"><circle class="pin__pulse" r="9"/><circle class="pin__dot" r="5"/></g>
+              <!-- destination flag -->
+              <g class="pin" style="--d:.8s" transform="translate(470 60)"><circle class="pin__pulse" r="9"/><circle class="pin__dot pin__dot--y" r="5"/></g>
+              <!-- moving vehicle: directional GPS pointer, oriented along the route -->
+              <g class="veh" transform="translate(300 150)">
+                <circle class="pin__pulse" r="20"/>
+                <circle class="veh__halo" r="13"/>
+                <g transform="rotate(60)"><path class="veh__arrow" d="M0 -11 L8 10 L0 5.5 L-8 10 Z"/></g>
+              </g>
             </svg>
-            <div class="dash__chip"><i data-lucide="navigation-2"></i> TN-23-AB-4471 · Moving</div>
+            <div class="dash__chip"><span class="live-dot"></span> TN-23-AB-4471 · Moving</div>
           </div>
           <!-- side panels -->
           <div class="dash__side">
