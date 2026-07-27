@@ -40,11 +40,9 @@ python3 -m http.server 8080
 ```
 
 ## Configuration (do these before going live)
-1. **Contact form (Formspree)** — the form is front-end only.
-   - Create a free form at https://formspree.io
-   - Replace `your-form-id` in **`index.html`** (`<form action="...">`) **and**
-     in **`script.js`** (`FORMSPREE_ENDPOINT`) with your real Formspree ID.
-   - Until then it runs in safe **DEMO MODE** (shows success + resets, no email sent).
+1. **Contact form (Formspree)** — LIVE. The form submits via `fetch()` POST to
+   `https://formspree.io/f/mnjelzgw` (set in both `index.html` `<form action>` and
+   `script.js` `FORMSPREE_ENDPOINT`) and delivers messages to locatenow.in@gmail.com.
 2. **Domain / URLs** — replace `https://locatenow.in/` in:
    - `index.html` (canonical + Open Graph + schema), `sitemap.xml`, `robots.txt`.
 3. **Google Analytics (GA4)** — a commented placeholder sits in `<head>` of

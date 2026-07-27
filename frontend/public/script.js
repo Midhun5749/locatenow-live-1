@@ -7,20 +7,13 @@
   "use strict";
 
   /* -----------------------------------------------------------------------
-     CONFIG — CONTACT FORM (Formspree)
+     CONFIG — CONTACT FORM (Formspree) — LIVE
      =======================================================================
-     DESTINATION: submissions are delivered to  locatenow.in@gmail.com
-     👉 TO ENABLE REAL EMAILS:
-        1. Sign up at https://formspree.io with locatenow.in@gmail.com (or set the
-           form's recipient to that address) so messages arrive at that inbox.
-        2. Replace  your-form-id  in the URL below with your real Formspree ID.
-        3. Replace the SAME id in index.html  ->  <form action="...">
-        The site works immediately after you change ONLY this endpoint.
-        (Until changed it stays in safe DEMO MODE: shows success + resets,
-         but does NOT send a real email.)
+     Submissions POST to the Formspree endpoint below and are delivered to
+     the email configured on that Formspree form (locatenow.in@gmail.com).
      ----------------------------------------------------------------------- */
   const CONTACT_EMAIL = "locatenow.in@gmail.com";
-  const FORMSPREE_ENDPOINT = "https://formspree.io/f/your-form-id";
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnjelzgw";
 
   const hasGSAP = typeof window.gsap !== "undefined";
   if (!hasGSAP) document.documentElement.classList.add("no-gsap");
@@ -464,38 +457,29 @@
       const original = btn.innerHTML;
       btn.disabled = true; btn.innerHTML = "Sending...";
 
-      // set reply-to so replies from locatenow.in@gmail.com go back to the sender
+      // set reply-to so replies go back to the sender
       const fd = new FormData(form);
       const senderEmail = fd.get("email");
       if (senderEmail) fd.set("_replyto", senderEmail);
 
-      const endpoint = FORMSPREE_ENDPOINT;
-      const usingPlaceholder = endpoint.includes("your-form-id");
-
       try {
-        if (usingPlaceholder) {
-          // No real endpoint configured yet — simulate a successful submission for demo.
-          await new Promise(r => setTimeout(r, 900));
-          throw { __placeholder: true };
-        }
-        const res = await fetch(endpoint, {
+        // Real submission to Formspree
+        const res = await fetch(FORMSPREE_ENDPOINT, {
           method: "POST",
           body: fd,
           headers: { Accept: "application/json" },
         });
-        if (!res.ok) throw new Error("Request failed");
+        if (!res.ok) {
+          let msg = "Request failed";
+          try { const data = await res.json(); if (data && data.errors) msg = data.errors.map(x => x.message).join(", "); } catch (_) {}
+          throw new Error(msg);
+        }
         note.className = "cform__note ok";
         note.textContent = "Thanks! Your message has been sent. We'll be in touch shortly.";
         form.reset();
       } catch (err) {
-        if (err && err.__placeholder) {
-          note.className = "cform__note ok";
-          note.textContent = "Thanks! Your message was received. (Demo mode — add your Formspree ID to deliver to " + CONTACT_EMAIL + ".)";
-          form.reset();
-        } else {
-          note.className = "cform__note err";
-          note.textContent = "Something went wrong. Please call +91 99940 06681 or email " + CONTACT_EMAIL + ".";
-        }
+        note.className = "cform__note err";
+        note.textContent = "Something went wrong. Please call +91 99940 06681 or email " + CONTACT_EMAIL + ".";
       } finally {
         btn.disabled = false; btn.innerHTML = original;
         if (window.lucide) lucide.createIcons();
