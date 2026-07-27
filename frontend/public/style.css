@@ -285,6 +285,57 @@ svg{display:block}
 .notif li{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#cfe0f1;padding:8px 0}
 .notif i{width:16px;height:16px;color:var(--blue)}
 
+/* ===================== LIVE FLEET MAP ===================== */
+.dash__map--live{position:relative;min-height:320px;background:#0a1c34}
+.fleetmap{position:absolute;inset:0;width:100%;height:100%}
+.fm-blocks rect{fill:rgba(120,160,210,.045);stroke:rgba(140,180,220,.06);stroke-width:1}
+.fm-roads path{fill:none;stroke:rgba(150,190,230,.11);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.fm-roads--thin path{stroke:rgba(150,190,230,.07);stroke-width:4}
+.route-glow{stroke:rgba(79,195,247,.26);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.route-remaining{stroke:rgba(140,190,235,.30);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.route-travelled{stroke:#5cc8f5;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.fm-warehouse rect,.fm-warehouse path,.fm-office rect{fill:rgba(150,190,230,.16);stroke:rgba(150,190,230,.28);stroke-width:1}
+.fm-accent{fill:rgba(255,221,0,.55)!important;stroke:none!important}
+.fm-waypoint circle{fill:rgba(255,255,255,.45)}
+.fm-pin__dot{fill:var(--blue);stroke:#fff;stroke-width:2}
+.fm-pin .pin__pulse{fill:rgba(23,168,223,.28)}
+.fm-pin__marker{fill:#FFDD00}
+.fm-pin__mdot{fill:#0E2647}
+.veh__shadow{fill:rgba(0,0,0,.4)}
+.veh__pulse{fill:rgba(23,168,223,.26)}
+.veh__car rect{fill:var(--blue)}
+.veh__cabin{fill:#c7ecfb!important}
+.veh__nose{fill:var(--blue)}
+.veh{filter:drop-shadow(0 0 4px rgba(23,168,223,.5))}
+.fm-gps rect{fill:var(--blue)}
+.fm-gps .b1{animation:gpsbar 1.6s ease-in-out infinite}
+.fm-gps .b2{animation:gpsbar 1.6s ease-in-out infinite .25s}
+.fm-gps .b3{animation:gpsbar 1.6s ease-in-out infinite .5s}
+@keyframes gpsbar{0%,100%{opacity:.35}50%{opacity:1}}
+.fm-routechip{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;
+  background:rgba(10,28,54,.86);backdrop-filter:blur(8px);border:1px solid rgba(23,168,223,.4);
+  border-radius:100px;padding:8px 14px;font-size:.8rem;color:#dbe9f7;font-family:var(--font-head);font-weight:500}
+.fm-routechip i{width:15px;height:15px;color:var(--blue)}
+
+/* telemetry panel */
+.live-dot{width:9px;height:9px;border-radius:50%;background:#28c840;display:inline-block;box-shadow:0 0 0 0 rgba(40,200,64,.55);animation:ping 1.8s infinite}
+.live-dot--y{background:var(--yellow);box-shadow:0 0 0 0 rgba(255,221,0,.55)}
+.dpanel--tele{display:flex;flex-direction:column;gap:14px}
+.tele__head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tele__k{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:#8fabc9;margin-bottom:4px}
+.tele__head b{font-family:var(--font-head);font-size:1.05rem;color:#fff}
+.tele__badge{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:600;font-family:var(--font-head);
+  padding:6px 12px;border-radius:100px;white-space:nowrap}
+.tele__badge--moving{background:rgba(40,200,64,.14);color:#4ade80;border:1px solid rgba(40,200,64,.3)}
+.tele__badge--arrived{background:rgba(255,221,0,.14);color:var(--yellow);border:1px solid rgba(255,221,0,.32)}
+.tele__speed{display:flex;align-items:baseline;gap:6px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+.tele__speed b{font-family:var(--font-head);font-size:2.4rem;font-weight:700;color:#fff;line-height:1}
+.tele__speed i{font-style:normal;color:#8fabc9;font-size:.85rem}
+.tele__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tele__grid b{font-family:var(--font-head);font-size:.92rem;color:#eaf4fb}
+.tele__gps{color:#4ade80!important}
+
+
 /* ===================== TESTIMONIALS ===================== */
 .tst{background:var(--paper)}
 .tst__viewport{overflow:hidden}
@@ -399,12 +450,18 @@ svg{display:block}
 .bhcard__live .bh__k{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#8fabc9;margin-bottom:5px}
 .bhcard__live b{font-family:var(--font-head);font-size:1.2rem;font-weight:600}
 .bh__sub{position:relative;font-size:.86rem;color:#c6d8ec;margin-bottom:16px;transition:opacity .5s,color .5s;min-height:18px}
-.bhcard__rows{position:relative;display:flex;flex-direction:column;gap:6px}
-.bhcard__rows li{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-radius:10px;
-  font-size:.9rem;color:#dbe9f7;border:1px solid transparent;transition:background-color .4s,border-color .4s}
-.bhcard__rows li em{font-style:normal;color:#a9c2df}
-.bhcard__rows li.is-today{background:rgba(23,168,223,.15);border-color:rgba(23,168,223,.35)}
+.bhcard__rows{position:relative;display:flex;flex-direction:column;gap:8px}
+.bhcard__rows li{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;
+  font-size:.9rem;color:#dbe9f7;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+  transition:background-color .4s,border-color .4s}
+.bhcard__rows li span{font-weight:500}
+.bhcard__rows li em{font-style:normal;color:#a9c2df;display:inline-flex;align-items:center;gap:8px}
+.bhcard__rows li.is-today{background:rgba(23,168,223,.15);border-color:rgba(23,168,223,.38)}
 .bhcard__rows li.is-today em{color:#fff}
+/* Sunday closed row — subtle red/pink accent + dot, same layout */
+.bh-row--closed em{color:#f6a9b0}
+.bh-cdot{width:8px;height:8px;border-radius:50%;background:#ff6b74;box-shadow:0 0 0 3px rgba(255,107,116,.16)}
+.bhcard__rows li.bh-row--closed.is-today{background:rgba(255,107,116,.12);border-color:rgba(255,107,116,.34)}
 
 /* ===================== FOOTER ===================== */
 .footer{background:var(--navy-900);color:#c6d8ec;padding:70px 0 34px}

@@ -344,33 +344,85 @@
       <div class="dash__wrap" data-reveal data-testid="dashboard-mockup">
         <div class="dash__bar"><span></span><span></span><span></span><em>LocateNow Live Dashboard</em></div>
         <div class="dash__body">
-          <!-- map -->
-          <div class="dash__map">
-            <svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice">
-              <rect width="500" height="360" fill="url(#grid)"/>
-              <path id="dashRoute" d="M40 300 C150 240 180 140 300 150 S440 90 470 60" fill="none" stroke="#17A8DF" stroke-width="3" class="route-line"/>
-              <!-- start point -->
-              <g class="pin" style="--d:1.3s" transform="translate(40 300)"><circle class="pin__pulse" r="9"/><circle class="pin__dot" r="5"/></g>
-              <!-- destination flag -->
-              <g class="pin" style="--d:.8s" transform="translate(470 60)"><circle class="pin__pulse" r="9"/><circle class="pin__dot pin__dot--y" r="5"/></g>
-              <!-- moving vehicle: real GPS pointer, position + rotation driven by path tangent in script.js -->
-              <g id="dashVeh" class="veh" transform="translate(40 300)">
-                <circle class="pin__pulse" r="20"/>
-                <circle class="veh__halo" r="13"/>
-                <!-- arrow points EAST (+x) by default so rotate(atan2(dy,dx)) aligns with travel direction -->
-                <path class="veh__arrow" d="M12 0 L-9 -8 L-4 0 L-9 8 Z"/>
+          <!-- LIVE FLEET MAP -->
+          <div class="dash__map dash__map--live" data-testid="dashboard-map">
+            <svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice" class="fleetmap" aria-hidden="true">
+              <rect width="500" height="360" fill="#0a1c34"/>
+              <!-- subtle city blocks -->
+              <g class="fm-blocks">
+                <rect x="26" y="34" width="120" height="78" rx="9"/>
+                <rect x="196" y="26" width="112" height="70" rx="9"/>
+                <rect x="356" y="52" width="118" height="92" rx="9"/>
+                <rect x="34" y="176" width="122" height="126" rx="9"/>
+                <rect x="214" y="196" width="132" height="112" rx="9"/>
+                <rect x="378" y="196" width="96" height="112" rx="9"/>
+              </g>
+              <!-- streets -->
+              <g class="fm-roads">
+                <path d="M0 150 C120 160 220 140 320 160 S460 150 500 158"/>
+                <path d="M0 250 C120 245 200 256 300 248 S440 256 500 250"/>
+                <path d="M182 0 C173 90 192 170 197 260 S210 340 205 360"/>
+                <path d="M352 0 C339 100 361 180 356 300"/>
+                <path d="M40 40 C120 120 220 150 300 150"/>
+              </g>
+              <g class="fm-roads fm-roads--thin">
+                <path d="M60 120 L120 190"/><path d="M300 100 L342 160"/><path d="M240 250 L300 300"/>
+              </g>
+              <!-- route: dim full + bright travelled (glow under) -->
+              <path id="dashGlow" class="route-glow" fill="none"/>
+              <path id="dashRoute" class="route-remaining" fill="none"/>
+              <path id="dashTravelled" class="route-travelled" fill="none"/>
+              <!-- ambient markers -->
+              <g class="fm-warehouse" transform="translate(58 74)">
+                <rect x="-13" y="-3" width="26" height="16" rx="2"/>
+                <path d="M-15 -3 L0 -13 L15 -3 Z"/>
+                <rect class="fm-accent" x="-3.5" y="3" width="7" height="10"/>
+              </g>
+              <g class="fm-office" transform="translate(442 294)">
+                <rect x="-11" y="-18" width="22" height="26" rx="2"/>
+                <rect class="fm-accent" x="-7" y="-14" width="4" height="4"/><rect class="fm-accent" x="-1" y="-14" width="4" height="4"/><rect class="fm-accent" x="5" y="-14" width="4" height="4"/>
+                <rect class="fm-accent" x="-7" y="-7" width="4" height="4"/><rect class="fm-accent" x="5" y="-7" width="4" height="4"/>
+              </g>
+              <g class="fm-waypoint" transform="translate(230 205)"><circle r="3.4"/></g>
+              <g class="fm-waypoint" transform="translate(330 160)"><circle r="3.4"/></g>
+              <!-- dynamic origin + destination pins -->
+              <g id="dvOrigin" class="fm-pin"><circle class="pin__pulse" r="10"/><circle class="fm-pin__dot" r="5"/></g>
+              <g id="dvDest" class="fm-pin"><path class="fm-pin__marker" d="M0 0 C-9 -13 -9 -22 0 -22 C9 -22 9 -13 0 0 Z"/><circle class="fm-pin__mdot" cy="-15" r="3.6"/></g>
+              <!-- vehicle (car), position + rotation driven in script.js -->
+              <g id="dashVeh" class="veh">
+                <circle class="veh__shadow" r="11"/>
+                <circle class="pin__pulse veh__pulse" r="18"/>
+                <g class="veh__car">
+                  <rect x="-11" y="-6.5" width="22" height="13" rx="5"/>
+                  <rect class="veh__cabin" x="-4" y="-4.5" width="9" height="9" rx="2.5"/>
+                  <path class="veh__nose" d="M11 0 L15.5 -3.2 L15.5 3.2 Z"/>
+                </g>
+              </g>
+              <!-- GPS signal indicator -->
+              <g class="fm-gps" transform="translate(456 24)">
+                <rect class="b1" x="0" y="7" width="4" height="6" rx="1"/>
+                <rect class="b2" x="6" y="3.5" width="4" height="9.5" rx="1"/>
+                <rect class="b3" x="12" y="0" width="4" height="13" rx="1"/>
               </g>
             </svg>
-            <div class="dash__chip"><span class="live-dot"></span> TN-23-AB-4471 · Moving</div>
+            <div class="fm-routechip" data-testid="dashboard-route"><i data-lucide="route"></i> <span id="dvRoute">Warehouse → Customer</span></div>
           </div>
-          <!-- side panels -->
+          <!-- side telemetry -->
           <div class="dash__side">
-            <div class="dpanel">
-              <p class="dpanel__t">Live Speed</p>
-              <div class="gauge"><svg viewBox="0 0 120 70"><path d="M10 65 A50 50 0 0 1 110 65" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round"/><path class="gauge__arc" d="M10 65 A50 50 0 0 1 110 65" fill="none" stroke="#FFDD00" stroke-width="10" stroke-linecap="round"/></svg><b>62<i>km/h</i></b></div>
+            <div class="dpanel dpanel--tele" data-testid="dashboard-telemetry">
+              <div class="tele__head">
+                <div><span class="tele__k">Vehicle</span><b id="dvVehicle">TN-23-AB-4471</b></div>
+                <span class="tele__badge tele__badge--moving" id="dvStatus"><span class="live-dot"></span> Moving</span>
+              </div>
+              <div class="tele__speed"><b id="dvSpeed" data-testid="dv-speed">62</b><i>km/h</i></div>
+              <div class="tele__grid">
+                <div><span class="tele__k">Distance</span><b id="dvDist" data-testid="dv-dist">128.4 km</b></div>
+                <div><span class="tele__k">GPS</span><b class="tele__gps" id="dvGps">Strong</b></div>
+                <div><span class="tele__k">Last update</span><b id="dvUpdated">Just now</b></div>
+              </div>
             </div>
             <div class="dpanel">
-              <p class="dpanel__t">Vehicle Status</p>
+              <p class="dpanel__t">Fleet Status</p>
               <ul class="statuslist">
                 <li><span class="s-on"></span> TN-23-AB-4471 <em>Moving</em></li>
                 <li><span class="s-idle"></span> TN-23-C9-1180 <em>Idle</em></li>
@@ -467,7 +519,7 @@
           <p class="bh__sub" id="bhSub" data-testid="bh-sub"></p>
           <ul class="bhcard__rows">
             <li data-bh-day="1-6"><span>Monday – Saturday</span><em>10:00 AM – 8:00 PM</em></li>
-            <li data-bh-day="0"><span>Sunday</span><em>Closed</em></li>
+            <li data-bh-day="0" class="bh-row--closed"><span>Sunday</span><em><span class="bh-cdot"></span>Closed</em></li>
           </ul>
         </div>
       </div>

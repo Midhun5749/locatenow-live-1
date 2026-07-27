@@ -333,56 +333,107 @@
     });
   }
 
-  /* ---------------------- LIVE DASHBOARD: GPS NAVIGATION MARKER ----------------------
-     Real navigation marker: position + rotation are derived dynamically from the SVG
-     path geometry using getPointAtLength(). The arrow stays tangent to the curve and
-     its tip points in the direction of travel (rotation smoothly interpolated). */
-  function initDashVehicle() {
-    const path = document.getElementById("dashRoute");
+  /* ---------------------- LIVE FLEET DASHBOARD ----------------------
+     Premium GPS fleet visualization: a vehicle drives multiple realistic routes
+     across a stylized street map. Position + heading are derived from the SVG
+     path via getPointAtLength(); the travelled portion glows brighter while the
+     remaining route stays dim. Telemetry (speed, distance, status, GPS) updates
+     live and a new route loads each time the vehicle arrives. Loops forever. */
+  function initFleetDashboard() {
+    const routeEl = document.getElementById("dashRoute");
+    const travEl = document.getElementById("dashTravelled");
+    const glowEl = document.getElementById("dashGlow");
     const veh = document.getElementById("dashVeh");
-    if (!path || !veh || typeof path.getPointAtLength !== "function") return;
+    const origin = document.getElementById("dvOrigin");
+    const dest = document.getElementById("dvDest");
+    if (!routeEl || !veh || typeof routeEl.getTotalLength !== "function") return;
 
-    const len = path.getTotalLength();
-    if (!len) return;
+    const elSpeed = document.getElementById("dvSpeed");
+    const elDist = document.getElementById("dvDist");
+    const elGps = document.getElementById("dvGps");
+    const elUpdated = document.getElementById("dvUpdated");
+    const elStatus = document.getElementById("dvStatus");
+    const elRoute = document.getElementById("dvRoute");
 
-    // sample position + tangent angle (deg) at a given distance, for a travel direction
-    const sample = (dist, dir) => {
-      dist = Math.max(0, Math.min(len, dist));
-      const p = path.getPointAtLength(dist);
-      const ahead = path.getPointAtLength(Math.max(0, Math.min(len, dist + dir * 2)));
-      const dx = ahead.x - p.x, dy = ahead.y - p.y;               // path tangent (dx, dy)
-      const angle = Math.atan2(dy, dx) * 180 / Math.PI;           // angle = atan2(dy, dx)
-      return { x: p.x, y: p.y, angle };
+    const routes = [
+      { from: "Warehouse",      to: "Customer", d: "M60 300 C130 260 150 200 220 190 S340 170 400 92" },
+      { from: "Chennai",        to: "Vellore",  d: "M40 96 C130 120 180 200 262 210 S400 236 466 182" },
+      { from: "Office",         to: "Client",   d: "M72 60 C150 118 160 214 250 246 S380 280 448 298" },
+      { from: "Service Center", to: "Vehicle",  d: "M452 64 C360 108 340 190 262 210 S120 250 60 300" },
+    ];
+
+    let len = 0, ri = -1, odo = 128.4; // km odometer
+
+    const loadRoute = (i) => {
+      const r = routes[i];
+      routeEl.setAttribute("d", r.d); travEl.setAttribute("d", r.d); glowEl.setAttribute("d", r.d);
+      len = routeEl.getTotalLength();
+      [travEl, glowEl].forEach(p => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len; });
+      const p0 = routeEl.getPointAtLength(0), p1 = routeEl.getPointAtLength(len);
+      origin.setAttribute("transform", `translate(${p0.x} ${p0.y})`);
+      dest.setAttribute("transform", `translate(${p1.x} ${p1.y})`);
+      if (elRoute) elRoute.textContent = `${r.from} → ${r.to}`;
     };
+
+    const placeVeh = (dist) => {
+      dist = Math.max(0, Math.min(len, dist));
+      const p = routeEl.getPointAtLength(dist);
+      const a = routeEl.getPointAtLength(Math.min(len, dist + 2)); // tangent
+      const ang = Math.atan2(a.y - p.y, a.x - p.x) * 180 / Math.PI;
+      veh.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${ang})`);
+    };
+    const setSpeed = (v) => { if (elSpeed) elSpeed.textContent = Math.max(0, Math.round(v)); };
+    const setDist = () => { if (elDist) elDist.textContent = odo.toFixed(1) + " km"; };
+    setDist();
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      const s = sample(len * 0.5, 1);
-      veh.setAttribute("transform", `translate(${s.x} ${s.y}) rotate(${s.angle})`);
+      loadRoute(0);
+      travEl.style.strokeDashoffset = len * 0.55; glowEl.style.strokeDashoffset = len * 0.55;
+      placeVeh(len * 0.55); setSpeed(62);
       return;
     }
 
-    let dist = 0, dir = 1, shown = null, last = performance.now();
-    const speed = len / 8; // traverse full route in ~8s (units/second)
+    let phase = "drive", t0 = performance.now(), last = performance.now();
+    let speed = 62, speedTarget = 62, lastSpeedChange = 0;
+    const DRIVE_MS = 9000, PAUSE_MS = 2600;
+
+    const nextRoute = () => {
+      ri = (ri + 1) % routes.length;
+      loadRoute(ri);
+      phase = "drive"; t0 = performance.now();
+      speed = speedTarget = 60 + Math.random() * 6;
+      if (elStatus) { elStatus.className = "tele__badge tele__badge--moving"; elStatus.innerHTML = '<span class="live-dot"></span> Moving'; }
+      if (elGps) elGps.textContent = "Strong";
+    };
+    nextRoute();
 
     const frame = (now) => {
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
-      dist += dir * speed * dt;
-      if (dist >= len) { dist = len; dir = -1; }        // ping-pong along the road
-      else if (dist <= 0) { dist = 0; dir = 1; }
-
-      const s = sample(dist, dir);
-      // smooth rotation interpolation with shortest-path wrap handling (no sudden jumps)
-      if (shown === null) shown = s.angle;
-      let diff = ((s.angle - shown + 540) % 360) - 180;
-      shown += diff * Math.min(1, dt * 12);
-
-      veh.setAttribute("transform", `translate(${s.x} ${s.y}) rotate(${shown})`);
+      if (phase === "drive") {
+        if (now - lastSpeedChange > 1600) { speedTarget = 58 + Math.random() * 8; lastSpeedChange = now; }
+        speed += (speedTarget - speed) * Math.min(1, dt * 3);
+        odo += speed * dt / 3600; setDist(); setSpeed(speed);
+        const p = Math.min(1, (now - t0) / DRIVE_MS);
+        const eased = p * p * (3 - 2 * p);         // ease-in / ease-out
+        const d = eased * len;
+        travEl.style.strokeDashoffset = len - d;
+        glowEl.style.strokeDashoffset = len - d;
+        placeVeh(d);
+        if (elUpdated) elUpdated.textContent = "Just now";
+        if (p >= 1) {
+          phase = "pause"; t0 = now;
+          if (elStatus) { elStatus.className = "tele__badge tele__badge--arrived"; elStatus.innerHTML = '<span class="live-dot live-dot--y"></span> Arrived'; }
+        }
+      } else {
+        speed += (0 - speed) * Math.min(1, dt * 4); setSpeed(speed);
+        if (now - t0 > PAUSE_MS) nextRoute();
+      }
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
   }
-  initDashVehicle();
+  initFleetDashboard();
 
   /* ---------------------- BUSINESS HOURS (live, based on visitor local time) ----------
      Mon–Sat 10:00 AM – 8:00 PM, Sunday closed. Status is computed, never hardcoded. */
