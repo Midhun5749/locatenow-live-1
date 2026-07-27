@@ -1,0 +1,27 @@
+{
+  "summary": "Frontend-only regression testing for LocateNow static site. Verified mobile nav scroll perf fix, email update to locatenow.in@gmail.com, and demo-mode contact form wiring. All 5 feature areas PASS on both mobile (390x780, touch) and desktop (1440x900).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_results": {
+    "MOBILE_NAV_SCROLL": "PASS - Lenis class absent on mobile (native smooth scroll). Hamburger opens mobile-menu; all 7 category links (m-about..m-contact) close menu and scroll to their sections (scrollY: 851, 2509, 5075, 7684, 8685, 10901, 11868). m-contact lands with contact-section top at y=64px (near top). Rapid taps across categories retarget correctly (final scrollY=5179, no freeze). No console errors.",
+    "DESKTOP_NAV_REGRESSION": "PASS - lenis class present on <html>. nav-link-solutions/dashboard/contact all smooth-scroll (scrollY 2081, 5427, 8073). Contact-section top=64px after nav-link-contact. No console errors.",
+    "EMAIL_UPDATED": "PASS - 0 occurrences of 'info@locatenow.in' in index.html/script.js/style.css and 0 in rendered DOM. 11 occurrences of 'locatenow.in@gmail.com'. Both mailto hrefs = mailto:locatenow.in@gmail.com (contact + footer).",
+    "CONTACT_FORM_DEMO": "PASS - Valid submit shows green success 'Thanks! Your message was received. (Demo mode — add your Formspree ID to deliver to locatenow.in@gmail.com.)' color rgb(26,158,75); form resets (name field empty after submit). Empty submit shows native validation, note stays empty. Hidden inputs present: _recipient='locatenow.in@gmail.com', _subject='New enquiry from LocateNow website'.",
+    "GENERAL_REGRESSION": "PASS - Hero 'Track Smarter. Manage Better.' renders after preloader on both viewports. Dashboard/map element present. Business hours card renders. Zero console errors on mobile and desktop."
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Formspree action still uses placeholder 'your-form-id' — expected per spec (DEMO MODE), but must be replaced with real ID before production launch to actually deliver emails to locatenow.in@gmail.com."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend-only)", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Static site under /app/frontend/public/. Base URL https://locatenow-live-1.preview.emergentagent.com. On mobile emulation (viewport<=768 + is_mobile/has_touch), matchMedia hover:none makes isDesktop=false so Lenis is NOT initialized and native smooth scroll is used; on desktop Lenis IS active. Contact form is DEMO MODE — demo success + reset is the expected PASS. Preloader ~3s."
+}

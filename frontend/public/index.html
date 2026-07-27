@@ -72,7 +72,7 @@
     "description": "Professional GPS Tracking & Fleet Management Solutions.",
     "image": "logo.png",
     "telephone": "+91-99940-06681",
-    "email": "info@locatenow.in",
+    "email": "locatenow.in@gmail.com",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "#43/27, 1st Cross Street, Gandhinagar West, Katpadi",
@@ -99,6 +99,7 @@
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+91-99940-06681",
+      "email": "locatenow.in@gmail.com",
       "contactType": "customer service",
       "areaServed": "IN",
       "availableLanguage": ["English", "Tamil", "Hindi"]
@@ -429,7 +430,7 @@
         <h2 class="h2" data-reveal>Request a quote or a<br/>free consultation.</h2>
         <ul class="contact__list">
           <li data-reveal><i data-lucide="phone"></i><div><span>Call us</span><a href="tel:+919994006681">+91 99940 06681</a><a href="tel:+919994686680">+91 99946 86680</a></div></li>
-          <li data-reveal><i data-lucide="mail"></i><div><span>Email</span><a href="mailto:info@locatenow.in">info@locatenow.in</a></div></li>
+          <li data-reveal><i data-lucide="mail"></i><div><span>Email</span><a href="mailto:locatenow.in@gmail.com">locatenow.in@gmail.com</a></div></li>
           <li data-reveal><i data-lucide="map-pin"></i><div><span>Visit</span><p>#43/27, 1st Cross Street, Gandhinagar West,<br/>Katpadi, Vellore – 632006</p></div></li>
         </ul>
         <div class="mapcard" data-reveal data-testid="contact-map-card">
@@ -474,16 +475,23 @@
       <div class="contact__formwrap" data-reveal>
         <!-- ============================================================
              CONTACT FORM — FORMSPREE (front-end only)
-             👉 STEP 1: Create a free form at https://formspree.io
+             DESTINATION EMAIL: locatenow.in@gmail.com
+             👉 STEP 1: Sign up at https://formspree.io using locatenow.in@gmail.com
+                        (or create a form and set its recipient to that address).
+                        This is where every submitted message will be delivered.
              👉 STEP 2: Replace "your-form-id" BELOW in the action="" URL
                         with your real Formspree ID (e.g. myzabcde).
              👉 STEP 3: Replace the SAME id in script.js -> FORMSPREE_ENDPOINT
-             Once both say your real ID, the form emails you automatically.
+             Once both say your real ID, submissions email locatenow.in@gmail.com.
              (Until then it runs in harmless DEMO MODE: shows success + resets.)
              ============================================================ -->
         <form class="cform" id="contactForm" data-testid="contact-form" aria-label="Contact LocateNow"
               action="https://formspree.io/f/your-form-id" method="POST" novalidate>
           <h3>Send us a message</h3>
+          <!-- Formspree helpers: subject line + reply-to are wired in script.js on submit.
+               Messages are delivered to locatenow.in@gmail.com (set in your Formspree form). -->
+          <input type="hidden" name="_subject" value="New enquiry from LocateNow website" />
+          <input type="hidden" name="_recipient" value="locatenow.in@gmail.com" />
           <div class="cform__row">
             <label>Full name<input type="text" name="name" required placeholder="Your name" data-testid="form-name" /></label>
             <label>Phone<input type="tel" name="phone" required placeholder="Mobile number" data-testid="form-phone" /></label>
@@ -524,7 +532,7 @@
         <h4>Contact</h4>
         <a href="tel:+919994006681">+91 99940 06681</a>
         <a href="tel:+919994686680">+91 99946 86680</a>
-        <a href="mailto:info@locatenow.in">info@locatenow.in</a>
+        <a href="mailto:locatenow.in@gmail.com">locatenow.in@gmail.com</a>
         <p class="footer__addr">#43/27, 1st Cross Street, Gandhinagar West, Katpadi, Vellore – 632006</p>
       </div>
     </div>

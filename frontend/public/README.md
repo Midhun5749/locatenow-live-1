@@ -63,7 +63,7 @@ fully responsive • accessible (ARIA, reduced-motion) • SEO (OG, Twitter, JSO
 
 ## Contact
 - Phone: +91 99940 06681 · +91 99946 86680
-- Email: info@locatenow.in
+- Email: locatenow.in@gmail.com
 - Address: #43/27, 1st Cross Street, Gandhinagar West, Katpadi, Vellore – 632006
 
 ## License

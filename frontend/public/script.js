@@ -9,14 +9,17 @@
   /* -----------------------------------------------------------------------
      CONFIG — CONTACT FORM (Formspree)
      =======================================================================
+     DESTINATION: submissions are delivered to  locatenow.in@gmail.com
      👉 TO ENABLE REAL EMAILS:
-        1. Create a free form at https://formspree.io
+        1. Sign up at https://formspree.io with locatenow.in@gmail.com (or set the
+           form's recipient to that address) so messages arrive at that inbox.
         2. Replace  your-form-id  in the URL below with your real Formspree ID.
         3. Replace the SAME id in index.html  ->  <form action="...">
         The site works immediately after you change ONLY this endpoint.
         (Until changed it stays in safe DEMO MODE: shows success + resets,
          but does NOT send a real email.)
      ----------------------------------------------------------------------- */
+  const CONTACT_EMAIL = "locatenow.in@gmail.com";
   const FORMSPREE_ENDPOINT = "https://formspree.io/f/your-form-id";
 
   const hasGSAP = typeof window.gsap !== "undefined";
@@ -151,8 +154,12 @@
   document.body.style.overflow = "hidden";
 
   /* ---------------------- LENIS SMOOTH SCROLL ---------------------- */
+  // Only run Lenis on desktop pointers. On touch devices we use the browser's
+  // native (GPU-accelerated) smooth scrolling — far smoother on Android/iOS.
+  const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isDesktop = matchMedia("(hover: hover) and (pointer: fine)").matches && window.innerWidth > 768;
   let lenis = null;
-  if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (window.Lenis && isDesktop && !prefersReduced) {
     lenis = new Lenis({ duration: 1.1, smoothWheel: true, lerp: 0.09 });
     function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
@@ -164,7 +171,7 @@
   /* ---------------------- NAV ---------------------- */
   const nav = document.getElementById("nav");
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
-  onScroll(); window.addEventListener("scroll", onScroll);
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
 
   const toggle = document.getElementById("navToggle");
   const menu = document.getElementById("mobileMenu");
@@ -175,7 +182,14 @@
   };
   toggle.addEventListener("click", () => toggleMenu(!menu.classList.contains("open")));
 
-  // smooth anchor nav (works with Lenis)
+  // Single, non-stacking smooth scroll to a section (Lenis on desktop, native on mobile)
+  const NAV_OFFSET = 64;
+  const goTo = (target) => {
+    if (lenis) { lenis.scrollTo(target, { offset: -NAV_OFFSET }); return; }
+    const y = target.getBoundingClientRect().top + window.pageYOffset - NAV_OFFSET;
+    window.scrollTo({ top: y, behavior: prefersReduced ? "auto" : "smooth" });
+  };
+
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener("click", (e) => {
       const id = a.getAttribute("href");
@@ -183,9 +197,13 @@
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      if (menu.classList.contains("open")) toggleMenu(false);
-      if (lenis) lenis.scrollTo(target, { offset: -70 });
-      else target.scrollIntoView({ behavior: "smooth" });
+      const wasOpen = menu.classList.contains("open");
+      if (wasOpen) toggleMenu(false);
+      // If the mobile menu was open, wait one frame so its close animation and the
+      // scroll don't compete (prevents stutter). Native scrollTo auto-cancels any
+      // in-flight scroll, so repeated taps simply retarget instead of stacking.
+      if (wasOpen) requestAnimationFrame(() => setTimeout(() => goTo(target), 60));
+      else goTo(target);
     });
   });
 
@@ -208,11 +226,13 @@
       .to(".hero__badge", { opacity: 1, duration: .01 }, "<")
       .fromTo(".hero__sub, .hero__cta, .hero__stats",
         { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .12 }, "-=0.6");
-    // subtle hero parallax on map
-    gsap.to(".hero__map", {
-      yPercent: 12, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-    });
+    // subtle hero parallax on map (desktop only — avoids repaint jank on mobile)
+    if (isDesktop) {
+      gsap.to(".hero__map", {
+        yPercent: 12, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+      });
+    }
   }
 
   /* ---------------------- SCROLL REVEALS ---------------------- */
@@ -444,6 +464,11 @@
       const original = btn.innerHTML;
       btn.disabled = true; btn.innerHTML = "Sending...";
 
+      // set reply-to so replies from locatenow.in@gmail.com go back to the sender
+      const fd = new FormData(form);
+      const senderEmail = fd.get("email");
+      if (senderEmail) fd.set("_replyto", senderEmail);
+
       const endpoint = FORMSPREE_ENDPOINT;
       const usingPlaceholder = endpoint.includes("your-form-id");
 
@@ -455,7 +480,7 @@
         }
         const res = await fetch(endpoint, {
           method: "POST",
-          body: new FormData(form),
+          body: fd,
           headers: { Accept: "application/json" },
         });
         if (!res.ok) throw new Error("Request failed");
@@ -465,11 +490,11 @@
       } catch (err) {
         if (err && err.__placeholder) {
           note.className = "cform__note ok";
-          note.textContent = "Thanks! Your message was received. (Demo mode — add your Formspree ID to receive emails.)";
+          note.textContent = "Thanks! Your message was received. (Demo mode — add your Formspree ID to deliver to " + CONTACT_EMAIL + ".)";
           form.reset();
         } else {
           note.className = "cform__note err";
-          note.textContent = "Something went wrong. Please call us at +91 99940 06681.";
+          note.textContent = "Something went wrong. Please call +91 99940 06681 or email " + CONTACT_EMAIL + ".";
         }
       } finally {
         btn.disabled = false; btn.innerHTML = original;
