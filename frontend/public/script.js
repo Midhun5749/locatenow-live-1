@@ -118,10 +118,6 @@
     `<span class="rating-badge__stars">${GOLD_STAR.repeat(5)}</span>` +
     `<span class="rating-badge__text"><b>5.0</b> Rated by Our Customers</span>`;
 
-  // dashboard trip bars
-  const barVals = [40, 68, 52, 84, 60, 96, 72, 48, 88, 64];
-  mount("dashBars", barVals.map((v, i) => el(`<div class="bar ${v > 85 ? 'hi' : ''}" data-h="${v}"></div>`)));
-
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // Build all lucide icons
@@ -252,14 +248,6 @@
         scrollTrigger: { trigger: sel.split(" ")[0], start: "top 82%" }
       });
     });
-
-    // dashboard bars grow
-    ScrollTrigger.create({
-      trigger: "#dashBars", start: "top 85%", once: true,
-      onEnter: () => document.querySelectorAll("#dashBars .bar").forEach(b => { b.style.height = b.dataset.h + "%"; })
-    });
-  } else {
-    document.querySelectorAll("#dashBars .bar").forEach(b => { b.style.height = b.dataset.h + "%"; });
   }
 
   /* ---------------------- COUNTERS ---------------------- */
@@ -339,95 +327,89 @@
      path via getPointAtLength(); the travelled portion glows brighter while the
      remaining route stays dim. Telemetry (speed, distance, status, GPS) updates
      live and a new route loads each time the vehicle arrives. Loops forever. */
+  /* ---------------------- LIVE FLEET DASHBOARD (single fixed route) ----------------------
+     One optimized route: Customer Location -> LocateNow Head Office. The route is fixed
+     (drawn in HTML along the road grid). Only the vehicle moves — position + heading are
+     derived from the SVG path via getPointAtLength(); the travelled portion glows brighter
+     while the remaining stays dim. On arrival it pauses 2s, resets to start, and repeats. */
   function initFleetDashboard() {
     const routeEl = document.getElementById("dashRoute");
     const travEl = document.getElementById("dashTravelled");
     const glowEl = document.getElementById("dashGlow");
     const veh = document.getElementById("dashVeh");
-    const origin = document.getElementById("dvOrigin");
-    const dest = document.getElementById("dvDest");
     if (!routeEl || !veh || typeof routeEl.getTotalLength !== "function") return;
 
     const elSpeed = document.getElementById("dvSpeed");
     const elDist = document.getElementById("dvDist");
+    const elEta = document.getElementById("dvEta");
     const elGps = document.getElementById("dvGps");
-    const elUpdated = document.getElementById("dvUpdated");
     const elStatus = document.getElementById("dvStatus");
-    const elRoute = document.getElementById("dvRoute");
+    const elProgress = document.getElementById("dvProgress");
 
-    const routes = [
-      { from: "Warehouse",      to: "Customer", d: "M60 300 C130 260 150 200 220 190 S340 170 400 92" },
-      { from: "Chennai",        to: "Vellore",  d: "M40 96 C130 120 180 200 262 210 S400 236 466 182" },
-      { from: "Office",         to: "Client",   d: "M72 60 C150 118 160 214 250 246 S380 280 448 298" },
-      { from: "Service Center", to: "Vehicle",  d: "M452 64 C360 108 340 190 262 210 S120 250 60 300" },
-    ];
+    const TOTAL_KM = 8.6;
+    const len = routeEl.getTotalLength();
+    [travEl, glowEl].forEach(p => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len; });
 
-    let len = 0, ri = -1, odo = 128.4; // km odometer
-
-    const loadRoute = (i) => {
-      const r = routes[i];
-      routeEl.setAttribute("d", r.d); travEl.setAttribute("d", r.d); glowEl.setAttribute("d", r.d);
-      len = routeEl.getTotalLength();
-      [travEl, glowEl].forEach(p => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len; });
-      const p0 = routeEl.getPointAtLength(0), p1 = routeEl.getPointAtLength(len);
-      origin.setAttribute("transform", `translate(${p0.x} ${p0.y})`);
-      dest.setAttribute("transform", `translate(${p1.x} ${p1.y})`);
-      if (elRoute) elRoute.textContent = `${r.from} → ${r.to}`;
-    };
-
+    const setTravelled = (d) => { travEl.style.strokeDashoffset = len - d; glowEl.style.strokeDashoffset = len - d; };
     const placeVeh = (dist) => {
       dist = Math.max(0, Math.min(len, dist));
       const p = routeEl.getPointAtLength(dist);
-      const a = routeEl.getPointAtLength(Math.min(len, dist + 2)); // tangent
+      const a = routeEl.getPointAtLength(Math.min(len, dist + 1.5)); // tangent -> heading
       const ang = Math.atan2(a.y - p.y, a.x - p.x) * 180 / Math.PI;
       veh.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${ang})`);
     };
-    const setSpeed = (v) => { if (elSpeed) elSpeed.textContent = Math.max(0, Math.round(v)); };
-    const setDist = () => { if (elDist) elDist.textContent = odo.toFixed(1) + " km"; };
-    setDist();
+    const setMoving = () => { if (elStatus) { elStatus.className = "fleet__status"; elStatus.innerHTML = '<span class="live-dot"></span> Moving'; } };
+    const setArrived = () => { if (elStatus) { elStatus.className = "fleet__status fleet__status--arrived"; elStatus.innerHTML = '<span class="live-dot live-dot--y"></span> Arrived'; } };
+
+    // initial paint at start
+    placeVeh(0);
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      loadRoute(0);
-      travEl.style.strokeDashoffset = len * 0.55; glowEl.style.strokeDashoffset = len * 0.55;
-      placeVeh(len * 0.55); setSpeed(62);
+      setTravelled(len * 0.45); placeVeh(len * 0.45);
+      if (elSpeed) elSpeed.textContent = 61;
+      if (elDist) elDist.textContent = (TOTAL_KM * 0.55).toFixed(1) + " km";
+      if (elProgress) elProgress.textContent = "45%";
       return;
     }
 
     let phase = "drive", t0 = performance.now(), last = performance.now();
-    let speed = 62, speedTarget = 62, lastSpeedChange = 0;
-    const DRIVE_MS = 9000, PAUSE_MS = 2600;
-
-    const nextRoute = () => {
-      ri = (ri + 1) % routes.length;
-      loadRoute(ri);
-      phase = "drive"; t0 = performance.now();
-      speed = speedTarget = 60 + Math.random() * 6;
-      if (elStatus) { elStatus.className = "tele__badge tele__badge--moving"; elStatus.innerHTML = '<span class="live-dot"></span> Moving'; }
-      if (elGps) elGps.textContent = "Strong";
-    };
-    nextRoute();
+    let speed = 61, speedTarget = 61, lastSpeedChange = 0;
+    const DRIVE_MS = 15000, PAUSE_MS = 2000;
+    setMoving();
 
     const frame = (now) => {
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
+
       if (phase === "drive") {
-        if (now - lastSpeedChange > 1600) { speedTarget = 58 + Math.random() * 8; lastSpeedChange = now; }
+        if (now - lastSpeedChange > 1600) { speedTarget = 57 + Math.random() * 9; lastSpeedChange = now; }
         speed += (speedTarget - speed) * Math.min(1, dt * 3);
-        odo += speed * dt / 3600; setDist(); setSpeed(speed);
+
         const p = Math.min(1, (now - t0) / DRIVE_MS);
-        const eased = p * p * (3 - 2 * p);         // ease-in / ease-out
-        const d = eased * len;
-        travEl.style.strokeDashoffset = len - d;
-        glowEl.style.strokeDashoffset = len - d;
-        placeVeh(d);
-        if (elUpdated) elUpdated.textContent = "Just now";
-        if (p >= 1) {
-          phase = "pause"; t0 = now;
-          if (elStatus) { elStatus.className = "tele__badge tele__badge--arrived"; elStatus.innerHTML = '<span class="live-dot live-dot--y"></span> Arrived'; }
-        }
+        const eased = p * p * (3 - 2 * p);            // ease-in / ease-out
+        setTravelled(eased * len);
+        placeVeh(eased * len);
+
+        const remainingKm = TOTAL_KM * (1 - eased);
+        const etaMin = Math.max(1, Math.round(remainingKm / Math.max(speed, 1) * 60 + remainingKm * 1.4));
+        if (elSpeed) elSpeed.textContent = Math.round(speed);
+        if (elDist) elDist.textContent = remainingKm.toFixed(1) + " km";
+        if (elEta) elEta.textContent = etaMin + " min";
+        if (elProgress) elProgress.textContent = Math.round(eased * 100) + "%";
+
+        if (p >= 1) { phase = "pause"; t0 = now; setArrived(); }
       } else {
-        speed += (0 - speed) * Math.min(1, dt * 4); setSpeed(speed);
-        if (now - t0 > PAUSE_MS) nextRoute();
+        speed += (0 - speed) * Math.min(1, dt * 4);
+        if (elSpeed) elSpeed.textContent = Math.max(0, Math.round(speed));
+        if (elDist) elDist.textContent = "0.0 km";
+        if (elEta) elEta.textContent = "Arrived";
+        if (elProgress) elProgress.textContent = "100%";
+        if (now - t0 > PAUSE_MS) {
+          // reset back to the customer location and repeat forever
+          phase = "drive"; t0 = now; speed = speedTarget = 61;
+          setTravelled(0); placeVeh(0); setMoving();
+          if (elGps) elGps.textContent = "Strong";
+        }
       }
       requestAnimationFrame(frame);
     };
